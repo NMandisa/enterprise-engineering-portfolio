@@ -1,49 +1,88 @@
-<!-- Hero Section -->
-<section class="mb-5 pb-lg-4">
+<!-- 1. HERO SECTION & PROFESSIONAL IDENTITY -->
+<section class="mb-5 pb-lg-2">
   <div class="row align-items-center g-4">
     <div class="col-lg-8">
-      <div class="d-inline-flex align-items-center gap-2 px-3 py-1 mb-3 surface-card border rounded-pill">
-        <span class="d-inline-block bg-success rounded-circle" style="width: 8px; height: 8px;"></span>
-        <span class="font-monospace small text-muted-custom">Enterprise Systems & Backend Architecture</span>
+      <div class="d-inline-flex align-items-center gap-2 px-3 py-1 mb-3 surface-card border rounded-pill shadow-sm">
+        <span class="d-inline-block bg-success rounded-circle pulse-dot" style="width: 8px; height: 8px;"></span>
+        <span class="font-monospace small text-dark fw-semibold">
+          {{ yearsOfExperience }} Years Enterprise Java & Commerce Experience ({{ content.careerStartYear }} – Present)
+        </span>
       </div>
-      
-      <h1 class="display-4 fw-bold mb-3 text-dark">{{ name }}</h1>
-      <p class="fs-4 fw-medium text-muted-custom mb-3">{{ headline }}</p>
-      <p class="lead text-secondary mb-4" style="max-width: 680px;">{{ summary }}</p>
 
+      <h1 class="display-4 fw-bold mb-2 text-dark">{{ content.engineerName }}</h1>
+      <p class="fs-4 fw-medium text-primary mb-3">{{ content.headline }}</p>
+      <p class="lead text-dark mb-3" style="max-width: 740px;">{{ content.leadStatement }}</p>
+      <p class="text-secondary mb-4" style="max-width: 740px;">{{ content.supportingStatement }}</p>
+
+      <!-- Core Positioning Pillars -->
+      <div class="d-flex flex-wrap gap-2 mb-4">
+        @for (pillar of content.corePillars; track pillar) {
+          <span class="badge bg-light text-dark border px-3 py-2 font-monospace extra-small">
+            {{ pillar }}
+          </span>
+        }
+      </div>
+
+      <!-- Primary Actions -->
       <div class="d-flex flex-wrap gap-3">
-        <a routerLink="/architecture" class="btn btn-primary btn-lg px-4 fs-6 fw-semibold">
-          Explore Architecture Case Studies <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+        <a
+          routerLink="/architecture"
+          class="btn btn-primary btn-lg px-4 fs-6 fw-semibold font-monospace"
+          (click)="trackAction('explore_architecture')">
+          Explore Architecture Blueprints <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
         </a>
-        <a routerLink="/about" class="btn btn-outline-dark btn-lg px-4 fs-6 fw-semibold">
-          About & Experience
+        <a
+          [href]="content.githubUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline-dark btn-lg px-4 fs-6 fw-semibold font-monospace"
+          (click)="trackAction('hero_github')">
+          <i class="bi bi-github me-1" aria-hidden="true"></i> GitHub Repositories
+        </a>
+        <a
+          routerLink="/about"
+          class="btn btn-outline-secondary btn-lg px-4 fs-6 fw-semibold font-monospace"
+          (click)="trackAction('hero_about')">
+          Career & CV
         </a>
       </div>
     </div>
 
+    <!-- Engineering Philosophy & Pedigree Sidebar -->
     <div class="col-lg-4">
+      <div class="surface-card p-4 shadow-sm border rounded-3 mb-3">
+        <h2 class="h6 text-uppercase tracking-wider text-muted-custom font-monospace mb-2">
+          <i class="bi bi-compass text-primary me-1" aria-hidden="true"></i> Engineering Philosophy
+        </h2>
+        <p class="small text-secondary mb-0 fst-italic">
+          "{{ content.philosophy }}"
+        </p>
+      </div>
+
       <div class="surface-card p-4 shadow-sm border rounded-3">
-        <h2 class="h6 text-uppercase tracking-wider text-muted-custom font-monospace mb-3">Core Engineering Focus</h2>
+        <h2 class="h6 text-uppercase tracking-wider text-muted-custom font-monospace mb-3">
+          Engineering Pedigree
+        </h2>
         <ul class="list-unstyled mb-0 d-flex flex-column gap-3">
           <li class="d-flex align-items-start gap-3">
-            <i class="bi bi-cpu text-indigo fs-5 mt-1" aria-hidden="true"></i>
+            <i class="bi bi-building-check text-primary fs-5 mt-1" aria-hidden="true"></i>
             <div>
-              <strong class="d-block text-dark">Enterprise Java & Spring</strong>
-              <span class="small text-muted-custom">Layered architectures, dependency injection, DTO mapping, and clean domain boundaries.</span>
+              <strong class="d-block text-dark small">Enterprise Sector Delivery</strong>
+              <span class="extra-small text-muted-custom">High-availability financial services, large-scale digital retail, and telecommunications.</span>
             </div>
           </li>
           <li class="d-flex align-items-start gap-3">
-            <i class="bi bi-database text-indigo fs-5 mt-1" aria-hidden="true"></i>
+            <i class="bi bi-patch-check-fill text-success fs-5 mt-1" aria-hidden="true"></i>
             <div>
-              <strong class="d-block text-dark">Relational Persistence</strong>
-              <span class="small text-muted-custom">Database schema design, transactional integrity, and version-controlled Flyway migration scripts.</span>
+              <strong class="d-block text-dark small">SAP HANA Certified (2016)</strong>
+              <span class="extra-small text-muted-custom">SAP Certified Application Associate – SAP HANA Edition 2016 (C_HANAIMP_11).</span>
             </div>
           </li>
           <li class="d-flex align-items-start gap-3">
-            <i class="bi bi-box-seam text-indigo fs-5 mt-1" aria-hidden="true"></i>
+            <i class="bi bi-mortarboard-fill text-primary fs-5 mt-1" aria-hidden="true"></i>
             <div>
-              <strong class="d-block text-dark">Clean Integration APIs</strong>
-              <span class="small text-muted-custom">RESTful service contracts, OpenAPI documentation, and structured error responses.</span>
+              <strong class="d-block text-dark small">Tertiary IT Qualifications</strong>
+              <span class="extra-small text-muted-custom">Advanced Diploma in IT (CPUT) & National Diploma in Software Development (MUT).</span>
             </div>
           </li>
         </ul>
@@ -52,90 +91,387 @@
   </div>
 </section>
 
-<hr class="my-5 border-secondary opacity-25">
-
-<!-- Technical Stack & Capabilities -->
+<!-- 2. CORE ENGINEERING CAPABILITIES & INDUSTRY DOMAINS -->
 <section class="mb-5">
-  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2 mb-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
     <div>
-      <h2 class="h3 fw-bold mb-1">Technical Stack & Capabilities</h2>
-      <p class="text-muted-custom mb-0">Core engineering competencies and production technology stack.</p>
+      <h2 class="h3 fw-bold text-dark mb-1">Enterprise Engineering Scope</h2>
+      <p class="text-muted-custom small mb-0">
+        Core backend capabilities applied across regulated enterprise sectors.
+      </p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      @for (sector of content.industrySectors; track sector) {
+        <span class="badge bg-light text-dark border font-monospace extra-small">{{ sector }}</span>
+      }
     </div>
   </div>
 
-  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
-    @for (item of competencies; track item.name) {
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    @for (cap of content.engineeringCapabilities; track cap.id) {
       <div class="col">
-        <div class="surface-card p-3 h-100 d-flex flex-wrap flex-sm-nowrap align-items-center justify-content-between gap-2 border hover-shadow rounded">
-          <div class="d-flex align-items-center gap-3">
-            <div class="p-2 rounded bg-light border text-dark">
-              <i class="bi {{ item.icon }} fs-4" aria-hidden="true"></i>
+        <div class="surface-card p-4 h-100 border rounded-3 shadow-sm d-flex flex-column justify-content-between">
+          <div>
+            <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+              <div class="p-2 rounded bg-light border text-primary">
+                <i class="bi {{ cap.icon }} fs-5" aria-hidden="true"></i>
+              </div>
+              <span class="badge bg-primary-subtle text-primary-emphasis font-monospace extra-small">
+                {{ cap.domainTag }}
+              </span>
             </div>
-            <div>
-              <h3 class="h6 fw-semibold mb-0 text-dark">{{ item.name }}</h3>
-              <span class="small text-muted-custom font-monospace">{{ item.category }}</span>
-            </div>
+            <h3 class="h5 fw-bold text-dark mb-2">{{ cap.title }}</h3>
+            <p class="small text-secondary mb-0">{{ cap.description }}</p>
           </div>
-          <span 
-            class="badge font-monospace text-uppercase"
-            [class.bg-success-subtle]="item.status === 'Professional Experience'"
-            [class.text-success-emphasis]="item.status === 'Professional Experience'"
-            [class.bg-indigo-subtle]="item.status !== 'Professional Experience'"
-            [class.text-indigo-emphasis]="item.status !== 'Professional Experience'">
-            {{ item.status === 'Professional Experience' ? 'Professional' : 'Core Stack' }}
-          </span>
         </div>
       </div>
     }
   </div>
 </section>
 
-<!-- Featured Architecture Blueprints -->
-<section class="mb-4">
-  <div class="d-flex justify-content-between align-items-end mb-4">
+<!-- 3. TECHNICAL STACK EVOLUTION -->
+<section class="mb-5">
+  <div class="surface-card p-4 p-lg-5 border shadow-sm rounded-3">
+    <div class="d-flex align-items-center gap-2 mb-2">
+      <i class="bi bi-hourglass-split text-primary fs-4" aria-hidden="true"></i>
+      <h2 class="h4 fw-bold text-dark mb-0">Technical Stack Evolution</h2>
+    </div>
+    <p class="text-secondary small mb-4" style="max-width: 820px;">
+      Practical experience across generations of enterprise Java informs realistic modernisation paths, legacy root-cause diagnostics, and modular API boundaries.
+    </p>
+
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+      @for (era of content.technologyEvolution; track era.era) {
+        <div class="col">
+          <div class="p-4 border rounded-3 bg-light h-100 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                <span class="badge bg-dark text-white font-monospace extra-small">{{ era.era }}</span>
+                <span class="font-monospace extra-small text-muted-custom fw-semibold">{{ era.period }}</span>
+              </div>
+              <h3 class="h5 fw-bold text-dark mb-2">{{ era.title }}</h3>
+              <p class="small text-secondary mb-3">{{ era.description }}</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mt-auto pt-3 border-top">
+              @for (tech of era.technologies; track tech) {
+                <span class="badge bg-white text-dark border font-monospace extra-small px-2 py-1">{{ tech }}</span>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- 4. GROUPED TECHNICAL CAPABILITIES -->
+<section class="mb-5">
+  <div class="text-center mb-4">
+    <div class="d-inline-flex align-items-center gap-2 px-3 py-1 mb-2 bg-light border rounded-pill">
+      <i class="bi bi-code-slash text-primary" aria-hidden="true"></i>
+      <span class="font-monospace small text-muted-custom fw-semibold">&lt;/&gt; Technical Ecosystem</span>
+    </div>
+    <h2 class="h3 fw-bold text-dark">Grouped Capabilities & Stack</h2>
+    <p class="text-muted-custom small mb-0">Organised by engineering discipline with architectural role classifications.</p>
+  </div>
+
+  <div class="row row-cols-1 row-cols-md-2 g-4">
+    @for (group of content.skillGroups; track group.id) {
+      <div class="col">
+        <div class="surface-card p-4 h-100 border shadow-sm rounded-3">
+          <div class="d-flex align-items-start gap-3 mb-3">
+            <div class="p-3 rounded-3 bg-light border text-primary">
+              <i class="bi {{ group.icon }} fs-4" aria-hidden="true"></i>
+            </div>
+            <div>
+              <h3 class="h5 fw-bold text-dark mb-1">{{ group.title }}</h3>
+              <p class="extra-small text-muted-custom mb-0">{{ group.subtitle }}</p>
+            </div>
+          </div>
+
+          <div class="row row-cols-2 g-2 pt-2">
+            @for (skill of group.skills; track skill.name) {
+              <div class="col">
+                <div class="p-2 border rounded bg-light d-flex flex-column justify-content-between h-100">
+                  <div class="d-flex align-items-center gap-2">
+                    <i class="bi {{ skill.icon }} text-dark fs-6 flex-shrink-0" aria-hidden="true"></i>
+                    <span class="font-monospace extra-small text-dark fw-semibold">{{ skill.name }}</span>
+                  </div>
+                  @if (skill.role) {
+                    <div class="mt-2">
+                      <span
+                        class="badge font-monospace extra-small border bg-white"
+                        [class.text-primary]="skill.role === 'Modern'"
+                        [class.text-success]="skill.role === 'SSR'"
+                        [class.text-secondary]="skill.role === 'Legacy'"
+                        [class.text-dark]="skill.role === 'Established'">
+                        {{ skill.role }}
+                      </span>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- 5. CERTIFICATIONS, ACADEMIC QUALIFICATIONS & PROFESSIONAL DEVELOPMENT -->
+<section class="mb-5">
+  <div class="text-center mb-4">
+    <div class="d-inline-flex align-items-center gap-2 px-3 py-1 mb-2 bg-light border rounded-pill">
+      <i class="bi bi-award-fill text-primary" aria-hidden="true"></i>
+      <span class="font-monospace small text-muted-custom fw-semibold">Credentials & Education</span>
+    </div>
+    <h2 class="h3 fw-bold text-dark">Certifications, Academic Degrees & Training</h2>
+    <p class="text-muted-custom small mb-0">
+      Verified industry credentials, formal tertiary qualifications, and architectural training.
+    </p>
+  </div>
+
+  <!-- Academic Qualifications Row -->
+  <div class="row row-cols-1 row-cols-md-2 g-4 mb-4">
+    @for (edu of content.education; track edu.id) {
+      <div class="col">
+        <div class="surface-card p-4 h-100 border rounded-3 shadow-sm d-flex align-items-start gap-3">
+          <div class="p-3 rounded-3 bg-light border text-primary flex-shrink-0">
+            <i class="bi bi-mortarboard-fill fs-4" aria-hidden="true"></i>
+          </div>
+          <div>
+            <span class="badge bg-light text-dark border font-monospace extra-small mb-2">
+              Academic Qualification • {{ edu.period }}
+            </span>
+            <h3 class="h6 fw-bold text-dark mb-1">
+              {{ edu.qualification }}
+              @if (edu.fieldOfStudy) {
+                <span class="fw-normal text-secondary">({{ edu.fieldOfStudy }})</span>
+              }
+            </h3>
+            <p class="small text-muted-custom mb-0">{{ edu.institution }}</p>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Credentials & SAP Training Grid -->
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    @for (cred of content.credentials; track cred.id) {
+      <div class="col">
+        <div class="surface-card h-100 border shadow-sm rounded-3 overflow-hidden d-flex flex-column justify-content-between">
+          <div>
+            <div class="cert-card-header p-3 bg-light border-bottom d-flex align-items-center justify-content-between gap-2">
+              <span class="badge bg-secondary-subtle text-secondary font-monospace extra-small">
+                {{ cred.category }}
+              </span>
+              <span
+                class="badge font-monospace extra-small"
+                [class.bg-success]="cred.status === 'Verified'"
+                [class.text-white]="cred.status === 'Verified'"
+                [class.bg-primary-subtle]="cred.status === 'Completed Training'"
+                [class.text-primary-emphasis]="cred.status === 'Completed Training'"
+                [class.bg-info-subtle]="cred.status === 'In Progress'"
+                [class.text-info-emphasis]="cred.status === 'In Progress'">
+                <i
+                  class="bi me-1"
+                  [class.bi-patch-check-fill]="cred.status === 'Verified'"
+                  [class.bi-check2-circle]="cred.status === 'Completed Training'"
+                  [class.bi-journal-code]="cred.status === 'In Progress'"
+                  aria-hidden="true">
+                </i>
+                {{ cred.status }}
+              </span>
+            </div>
+
+            <div class="p-4">
+              <h3 class="h6 fw-bold text-dark mb-1">{{ cred.title }}</h3>
+              <div class="extra-small text-muted-custom mb-3 font-monospace">
+                <span>{{ cred.issuer }}</span>
+                @if (cred.issueDate) {
+                  • <span>{{ cred.issueDate }}</span>
+                } @else if (cred.targetYear) {
+                  • <span>Target {{ cred.targetYear }}</span>
+                }
+              </div>
+
+              <div class="mb-3">
+                <span class="extra-small font-monospace text-uppercase text-muted-custom d-block mb-2">Validated Domains</span>
+                <div class="d-flex flex-wrap gap-1">
+                  @for (skill of cred.skillsCovered; track skill) {
+                    <span class="badge bg-light text-dark border font-monospace extra-small">{{ skill }}</span>
+                  }
+                </div>
+              </div>
+
+              @if (cred.credentialCode) {
+                <div class="p-2 bg-light border rounded">
+                  <span class="extra-small font-monospace text-muted-custom d-block">Exam / Course Code</span>
+                  <span class="font-monospace extra-small fw-semibold text-dark">{{ cred.credentialCode }}</span>
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="p-4 pt-0">
+            @if (cred.status === 'Verified' && cred.verificationUrl) {
+              <a
+                [href]="cred.verificationUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline-dark btn-sm w-100 font-monospace d-inline-flex align-items-center justify-content-center gap-2">
+                <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Verify Credential
+              </a>
+            } @else if (cred.status === 'Verified') {
+              <div class="p-2 text-center bg-success-subtle text-success-emphasis rounded font-monospace extra-small fw-semibold">
+                <i class="bi bi-patch-check-fill me-1" aria-hidden="true"></i> Issued via SAP Credential Manager
+              </div>
+            } @else if (cred.status === 'Completed Training') {
+              <div class="p-2 text-center bg-light text-dark border rounded font-monospace extra-small">
+                SAP Education Curriculum Completed
+              </div>
+            } @else {
+              <button
+                type="button"
+                class="btn btn-outline-secondary btn-sm w-100 font-monospace"
+                disabled>
+                Architectural Study In Progress
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- 6. ARCHITECTURAL CASE STUDIES -->
+<section class="mb-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
     <div>
       <h2 class="h3 fw-bold mb-1">Architectural Case Studies</h2>
-      <p class="text-muted-custom mb-0">Domain-driven system designs and enterprise backend architectures.</p>
+      <p class="text-muted-custom small mb-0">Domain-driven backend implementations with explicit lifecycle boundaries.</p>
     </div>
-    <a routerLink="/architecture" class="link-indigo fw-semibold text-decoration-none">
-      View All Blueprints <i class="bi bi-chevron-right" aria-hidden="true"></i>
+    <a routerLink="/architecture" class="link-indigo fw-semibold text-decoration-none font-monospace small">
+      View Full Architecture Blueprints <i class="bi bi-chevron-right" aria-hidden="true"></i>
     </a>
   </div>
 
   <div class="row row-cols-1 row-cols-md-2 g-4">
-    @for (poc of featuredPocs; track poc.id) {
+    @for (poc of content.featuredPocs; track poc.id) {
       <div class="col">
-        <div class="surface-card p-4 h-100 d-flex flex-column justify-content-between border rounded">
+        <div class="surface-card p-4 h-100 d-flex flex-column justify-content-between border rounded-3 shadow-sm">
           <div>
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="badge bg-light text-dark font-monospace border">{{ poc.domain }}</span>
-              <span 
-                class="badge font-monospace text-uppercase"
-                [class.bg-secondary-subtle]="poc.status === 'Planned'"
-                [class.text-secondary]="poc.status === 'Planned'"
+            <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+              <span class="badge bg-light text-dark font-monospace border extra-small">{{ poc.domain }}</span>
+              <span
+                class="badge font-monospace text-uppercase extra-small"
+                [class.bg-success-subtle]="poc.status === 'Implemented'"
+                [class.text-success-emphasis]="poc.status === 'Implemented'"
                 [class.bg-warning-subtle]="poc.status === 'In Progress'"
                 [class.text-warning-emphasis]="poc.status === 'In Progress'"
-                [class.bg-success-subtle]="poc.status === 'Implemented'"
-                [class.text-success-emphasis]="poc.status === 'Implemented'">
+                [class.bg-secondary-subtle]="poc.status === 'Planned'"
+                [class.text-secondary]="poc.status === 'Planned'">
                 {{ poc.status }}
               </span>
             </div>
             <h3 class="h5 fw-bold text-dark mb-2">{{ poc.title }}</h3>
-            <p class="text-muted-custom mb-4">{{ poc.summary }}</p>
+            <p class="small text-secondary mb-2">{{ poc.summary }}</p>
+            <p class="extra-small font-monospace text-muted-custom bg-light p-2 rounded border mb-3">
+              <i class="bi bi-info-circle me-1" aria-hidden="true"></i> {{ poc.implementationNote }}
+            </p>
           </div>
 
           <div>
             <div class="d-flex flex-wrap gap-2 mb-3">
               @for (tag of poc.tags; track tag) {
-                <span class="badge bg-secondary-subtle text-secondary font-monospace">{{ tag }}</span>
+                <span class="badge bg-secondary-subtle text-secondary font-monospace extra-small">{{ tag }}</span>
               }
             </div>
-            <a routerLink="/architecture" class="btn btn-outline-dark btn-sm font-monospace">
-              View Architecture & Domain Model
+            <div class="d-flex flex-wrap gap-2">
+              <a routerLink="/architecture" class="btn btn-outline-dark btn-sm font-monospace">
+                View Blueprint & C4 Diagram
+              </a>
+              @if (poc.repoUrl) {
+                <a
+                  [href]="poc.repoUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-outline-secondary btn-sm font-monospace">
+                  <i class="bi bi-github me-1" aria-hidden="true"></i> Source
+                </a>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- 7. ENGINEERING JOURNAL HIGHLIGHTS -->
+<section class="mb-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+    <div>
+      <h2 class="h3 fw-bold mb-1">Engineering Journal</h2>
+      <p class="text-muted-custom small mb-0">Technical investigations, persistence trade-offs, and API design analyses.</p>
+    </div>
+    <a routerLink="/journal" class="link-indigo fw-semibold text-decoration-none font-monospace small">
+      Read All Articles <i class="bi bi-chevron-right" aria-hidden="true"></i>
+    </a>
+  </div>
+
+  <div class="row row-cols-1 row-cols-md-2 g-4">
+    @for (article of content.featuredArticles; track article.slug) {
+      <div class="col">
+        <div class="surface-card p-4 h-100 d-flex flex-column justify-content-between border rounded-3 shadow-sm">
+          <div>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-primary-subtle text-primary-emphasis font-monospace extra-small">{{ article.articleType }}</span>
+                <span class="badge bg-light text-dark border font-monospace extra-small">{{ article.category }}</span>
+              </div>
+              <span class="extra-small font-monospace text-muted-custom">{{ article.readTime }}</span>
+            </div>
+            <h3 class="h5 fw-bold text-dark mb-2">{{ article.title }}</h3>
+            <p class="small text-secondary mb-4">{{ article.summary }}</p>
+          </div>
+
+          <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+            <span class="extra-small font-monospace text-muted-custom">{{ article.publishedDate }}</span>
+            <a [routerLink]="['/journal', article.slug]" class="btn btn-sm btn-link text-primary text-decoration-none fw-semibold font-monospace p-0">
+              Read Investigation <i class="bi bi-arrow-right" aria-hidden="true"></i>
             </a>
           </div>
         </div>
       </div>
     }
+  </div>
+</section>
+
+<!-- 8. PROFESSIONAL ENGAGEMENT CTA -->
+<section class="mb-4">
+  <div class="surface-card p-4 p-lg-5 border rounded-3 shadow-sm bg-light">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <h2 class="h4 fw-bold text-dark mb-2">Technical Collaboration & Consulting</h2>
+        <p class="small text-secondary mb-0">
+          Available for senior enterprise Java backend engineering roles, SAP Commerce architecture reviews, technical mentorship, and engineering community talks.
+        </p>
+      </div>
+      <div class="col-lg-5 d-flex flex-wrap justify-content-lg-end gap-2">
+        <a routerLink="/about" class="btn btn-outline-dark font-monospace btn-sm px-3 py-2">
+          <i class="bi bi-file-earmark-person me-1" aria-hidden="true"></i> Full Career & CV
+        </a>
+        <a [href]="content.linkedinUrl" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark font-monospace btn-sm px-3 py-2">
+          <i class="bi bi-linkedin me-1" aria-hidden="true"></i> LinkedIn
+        </a>
+        <a routerLink="/contact" class="btn btn-primary font-monospace btn-sm px-3 py-2">
+          <i class="bi bi-envelope-fill me-1" aria-hidden="true"></i> Get in Touch
+        </a>
+      </div>
+    </div>
   </div>
 </section>

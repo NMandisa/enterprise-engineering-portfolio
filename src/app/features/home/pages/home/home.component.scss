@@ -1,22 +1,26 @@
-.hover-shadow {
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    &:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
-    }
+.pulse-dot {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(25, 135, 84, 0.7);
   }
-  
-  .text-indigo {
-    color: var(--accent-indigo);
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 6px rgba(25, 135, 84, 0);
   }
-  
-  .link-indigo {
-    color: var(--accent-indigo);
-    &:hover {
-      color: #4f46e5;
-    }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(25, 135, 84, 0);
   }
-  
-  .tracking-wider {
-    letter-spacing: 0.05em;
-  }
+}
+
+.cert-card-header {
+  background: linear-gradient(135deg, rgba(248, 249, 250, 1) 0%, rgba(233, 236, 239, 0.8) 100%);
+}
+
+.extra-small {
+  font-size: 0.75rem;
+}
