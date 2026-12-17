@@ -1,10 +1,31 @@
-export type CredentialStatus = 'Verified' | 'Completed Training' | 'In Progress';
-export type TechRoleBadge = 'Established' | 'Modern' | 'SSR' | 'Legacy';
+export type CredentialStatus = 'Verified' | 'Completed Training' | 'Study Pathway';
+export type QualificationStatus = 'Completed' | 'In Progress';
+export type LifecycleMaturity =
+  | 'Conceptual'
+  | 'Designed'
+  | 'In Progress'
+  | 'Implemented'
+  | 'Tested'
+  | 'Deployed'
+  | 'Planned';
+
+export type TechClassification =
+  | 'Language Ecosystem'
+  | 'Enterprise Platform'
+  | 'Established'
+  | 'Modern'
+  | 'Configuration'
+  | 'SPA Framework'
+  | 'SSR'
+  | 'Templating'
+  | 'Server-Centric UI'
+  | 'Java Web'
+  | 'Data Platform';
 
 export interface SkillTile {
   name: string;
   icon: string;
-  role?: TechRoleBadge;
+  classification: TechClassification;
 }
 
 export interface SkillCategoryGroup {
@@ -29,12 +50,18 @@ export interface AcademicQualification {
   fieldOfStudy?: string;
   institution: string;
   period: string;
+  status?: QualificationStatus;
+  qualificationCode?: string;
 }
 
 export interface CredentialItem {
   id: string;
   title: string;
-  category: 'SAP Certification' | 'SAP Technical Training' | 'Enterprise Architecture';
+  category:
+    | 'SAP Certification'
+    | 'SAP Technical Training'
+    | 'SAP Developer Training'
+    | 'Enterprise Architecture';
   issuer: string;
   issueDate?: string;
   targetYear?: number;
@@ -58,7 +85,8 @@ export interface FeaturedArchitectureTeaser {
   title: string;
   summary: string;
   implementationNote: string;
-  status: 'Implemented' | 'In Progress' | 'Planned';
+  engineeringDecisions?: string[];
+  status: LifecycleMaturity;
   tags: string[];
   repoUrl?: string;
 }
@@ -73,9 +101,6 @@ export interface FeaturedJournalTeaser {
   readTime: string;
 }
 
-/**
- * Aggregated domain contract for future Spring Boot REST API: GET /api/v1/overview
- */
 export interface OverviewContent {
   engineerName: string;
   headline: string;
