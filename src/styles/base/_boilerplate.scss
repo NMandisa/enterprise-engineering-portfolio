@@ -1,14 +1,23 @@
 html {
   scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
+  max-width: 100%;
+  overflow-x: clip;
   font-family: var(--font-body);
   color: var(--text-main);
   background: var(--bg-light);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+}
+
+.row > [class*='col'],
+.d-flex > * {
+  min-width: 0;
 }
 
 code,

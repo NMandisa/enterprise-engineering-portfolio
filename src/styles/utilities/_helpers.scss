@@ -1,3 +1,5 @@
+// src/styles/utilities/_helpers.scss
+
 .text-muted-custom {
   color: var(--text-muted);
 }
@@ -35,18 +37,15 @@
   }
 }
 
-/* Shared Utilities */
-.extra-small {
-  font-size: 0.75rem;
+.surface-card {
+  min-width: 0;
 }
 
-.hover-shadow {
-  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
-
-  &:hover {
-    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08) !important;
-    transform: translateY(-2px);
-  }
+.badge.font-monospace {
+  white-space: normal;
+  text-align: left;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 @media (min-width: 992px) {

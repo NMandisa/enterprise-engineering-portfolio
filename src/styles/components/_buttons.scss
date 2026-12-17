@@ -1,6 +1,20 @@
+// src/styles/components/_buttons.scss
+
 .btn-primary {
   --bs-btn-bg: var(--accent-indigo);
   --bs-btn-border-color: var(--accent-indigo);
   --bs-btn-hover-bg: #4f46e5;
   --bs-btn-hover-border-color: #4f46e5;
+}
+
+@media (max-width: 767.98px) {
+  .btn,
+  .nav-link,
+  .navbar-toggler {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
 }
